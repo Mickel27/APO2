@@ -5,9 +5,9 @@ import java.util.ArrayList;
 
 public class CrlController {
 
-    private Player[] players = new Player[12];
+    private ArrayList<Player> players = new ArrayList<>();
 
-    public Player[] getPlayers() {
+    public ArrayList<Player> getPlayers() {
         return players;
     }
 
@@ -15,13 +15,8 @@ public class CrlController {
 
     }
 
-    public void addPlayer(Player player) {
-        for (int i = 0; i < players.length; i++) {
-            if(players[i] == null){
-                players[i] = player;
-                break;
-            }
-        }
+    public void addPlayer(Player p){
+        players.add(p);
     }
 
     public Player stringToPlayer(String playerData){
@@ -41,7 +36,7 @@ public class CrlController {
         return new Player(name, kingLevel, trophies, coins, crowns, cards, wins, tournamentWins);
     }
 
-    public void setPlayers(Player[] players) {
+    public void setPlayers(ArrayList<Player> players) {
         this.players = players;
     }
 
@@ -60,7 +55,7 @@ public class CrlController {
             String line;
 
             while ((line = br.readLine()) != null) {
-                addPlayer(stringToPlayer(line));
+                players.add(stringToPlayer(line));
             }
             br.close();
         } catch (IOException e) {
@@ -76,9 +71,6 @@ public class CrlController {
             BufferedWriter bw = new BufferedWriter(new FileWriter(dataSet));
 
             for (Player player : players) {
-                if (player == null){
-                    break;
-                }
                 bw.write(player.toDataFormat());
                 bw.newLine();
             }
